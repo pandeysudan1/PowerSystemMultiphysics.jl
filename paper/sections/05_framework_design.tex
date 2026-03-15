@@ -1,0 +1,55 @@
+\section{Framework Design}
+\label{sec:framework}
+
+% TODO (M9): Write full framework design section (~1200 words).
+% Content should cover:
+%   - Design principles (composability, dual-paradigm, control-readiness, reproducibility).
+%   - Package architecture (directory structure diagram).
+%   - ModelingToolkit as the symbolic backbone.
+%   - How causal and acausal components share the same backend.
+%   - Version compatibility strategy (src/core/versioning.jl, G6 gap).
+%   - Extension mechanism (ControlSystems, MethodOfLines, Plots).
+%   - Project.toml design choices (weak dependencies, compat bounds).
+
+\textit{PowerSystemMultiphysics.jl} is designed around five core principles derived
+from the gap analysis in Section~\ref{sec:problem}:
+
+\begin{enumerate}
+  \item \textbf{Composability}: Every component exposes standardized interfaces (signal
+        ports for causal models, physical connector ports for acausal models) that enable
+        arbitrary composition without manual interface engineering.
+
+  \item \textbf{Dual-paradigm}: Causal and acausal implementations of the same physical
+        component co-exist in the package, enabling systematic experimental comparison.
+
+  \item \textbf{Control-readiness}: All components with control-relevant signal paths
+        expose \texttt{AnalysisPoint}-compatible connector ports, enabling symbolic
+        linearization without model reformulation.
+
+  \item \textbf{Reproducibility}: All dependencies are pinned via \texttt{Manifest.toml};
+        a formal benchmark registry (Section~\ref{sec:benchmarks}) validates results
+        against reference data.
+
+  \item \textbf{Version stability}: MTK API changes are isolated in
+        \texttt{src/core/versioning.jl}, providing stable wrappers across the declared
+        compatibility range (MTK~9.x).
+\end{enumerate}
+
+\subsection{ModelingToolkit as Symbolic Backbone}
+
+% TODO (M9): Explain how MTK structural_simplify, initialization_system, and
+%            linearize() are used. Include a short code listing.
+
+\subsection{Causal vs. Acausal Component Organisation}
+
+% TODO (M9): Explain the src/causal/ and src/acausal/ directory structure.
+%            Include a package architecture diagram (Figure~\ref{fig:architecture}).
+
+\subsection{Extension Architecture}
+
+The package uses Julia's weak dependency (\texttt{weakdeps}) mechanism to avoid
+mandatory loading of heavy dependencies (ControlSystems.jl, MethodOfLines.jl, Plots.jl).
+These are loaded on demand when the user explicitly loads them, activating the
+corresponding package extension in \texttt{ext/}.
+
+% TODO (M9): Show extension loading pattern with a code snippet.

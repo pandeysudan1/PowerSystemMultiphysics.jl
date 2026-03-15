@@ -1,0 +1,45 @@
+\section{Control Integration}
+\label{sec:control}
+
+% TODO (M9): Write control section (~800 words).
+% Content should cover:
+%   - What "control ready" means (linearization, TF extraction, loop analysis).
+%   - AnalysisPoint mechanism in MTK and how it is used in this package.
+%   - Operating point computation via find_operating_point().
+%   - linearize_at_operating_point() and its output format.
+%   - B5 benchmark: governor open-loop Bode plot (Hypothesis H4).
+%   - SMIB small-signal eigenvalue analysis.
+%   - ControlSystemsExt: Bode, Nyquist, step response via ControlSystems.jl.
+
+One of the key contributions of \textit{PowerSystemMultiphysics.jl} is that all
+components are designed to be \emph{control ready}: they can be linearized at an
+operating point without manual model reformulation, and the resulting linear model can
+be directly used for frequency-domain analysis and controller synthesis.
+
+\subsection{AnalysisPoint Workflow}
+
+The MTK \texttt{AnalysisPoint} connector enables loop-breaking at any signal port in the
+acausal or causal model graph. By inserting an analysis point at the governor output
+(between the gate command and the turbine gate input), we obtain the open-loop transfer
+function of the hydro governor loop:
+\begin{equation}
+  G(s) = \frac{K(1 + sT_2)}{(1 + sT_1)(1 + sT_3)} \cdot
+         \frac{1 - sT_w/2}{1 + sT_w/2},
+\end{equation}
+where the second factor represents the ideal water column dynamics~\autocite{ieee_wg_hydro_1992}.
+
+% TODO (M9): Include code listing showing the AnalysisPoint insertion workflow.
+
+\subsection{Small-Signal Eigenvalue Analysis}
+
+% TODO (M9): Present eigenvalue table for SMIB-hydro at nominal operating point.
+% Identify modes: electromechanical swing mode, hydraulic mode, governor mode.
+% Compare eigenvalues from MTK linearize() vs. analytical computation.
+
+\subsection{Bode Plot: Governor Frequency Response (Hypothesis H4)}
+
+% TODO (M9): Present Figure~\ref{fig:bode_governor} comparing:
+%   - MTK linearization result (gain and phase vs. frequency).
+%   - Analytical transfer function.
+%   - Numerical frequency sweep on nonlinear model.
+% Confirm gain error ≤ 3 dB, phase error ≤ 15° over [0.01, 10] rad/s.

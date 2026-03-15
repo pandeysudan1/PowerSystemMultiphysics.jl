@@ -1,0 +1,95 @@
+\documentclass[journal]{IEEEtran}
+
+% ============================================================
+% Main LaTeX document for:
+% "A Julia Framework for Holistic Multiphysics Simulation of
+%  Power System Components"
+% ============================================================
+
+%% Packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{siunitx}
+
+%% Bibliography
+\addbibresource{references.bib}
+
+%% Julia listings style
+\lstdefinelanguage{Julia}{
+  keywords={abstract, break, case, catch, const, continue, do, else, elseif,
+            end, export, false, for, function, global, if, import, in,
+            let, local, macro, module, otherwise, quote, return, struct,
+            true, try, type, using, while, mutable, @mtkmodel, @variables,
+            @parameters, @named, @equations, @components},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+\lstset{
+  language=Julia,
+  basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=5pt,
+  tabsize=4,
+  breaklines=true,
+  frame=single,
+  captionpos=b,
+}
+
+%% Title and authors
+\title{A Julia Framework for Holistic Multiphysics Simulation of Power System Components}
+
+\author{%
+  Author One$^{1}$,~Author Two$^{2}$,~and Author Three$^{1}$%
+  \thanks{$^{1}$Department of Electrical Engineering, University Name,
+          City, Country. E-mail: author1@university.edu}%
+  \thanks{$^{2}$Research Institute Name, City, Country.}%
+}
+
+\begin{document}
+
+\maketitle
+
+%% Abstract
+\input{sections/00_abstract}
+
+%% Keywords
+\begin{IEEEkeywords}
+  Power system dynamics, multiphysics simulation, ModelingToolkit, Julia,
+  hydropower, causal modeling, acausal modeling, differential-algebraic equations,
+  partial differential equations, control integration.
+\end{IEEEkeywords}
+
+%% Main sections
+\input{sections/01_introduction}
+\input{sections/02_problem_statement}
+\input{sections/03_taxonomy}
+\input{sections/04_literature_survey}
+\input{sections/05_framework_design}
+\input{sections/06_causal_models}
+\input{sections/07_acausal_models}
+\input{sections/08_initialization}
+\input{sections/09_benchmarks}
+\input{sections/10_case_study}
+\input{sections/11_control}
+\input{sections/12_discussion}
+\input{sections/13_conclusion}
+
+%% Bibliography
+\printbibliography
+
+\end{document}

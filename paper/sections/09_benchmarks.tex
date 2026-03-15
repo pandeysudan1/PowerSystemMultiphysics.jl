@@ -1,0 +1,46 @@
+\section{Benchmarks and Validation}
+\label{sec:benchmarks}
+
+% TODO (M9): Write benchmarks section (~1200 words).
+% Content should cover:
+%   - Benchmark registry design (BenchmarkCase struct, automated comparison).
+%   - B1: SMIB classical swing vs. Anderson & Fouad (1977) Example 2.6.
+%   - B2: IEEE 9-bus, 3-machine vs. Kundur (1994) Example 12.6.
+%   - B3: Hydro turbine step response vs. IEEE Std 1207.
+%   - B4: Water hammer vs. Joukowsky formula (Hypothesis H3).
+%   - B5: Governor Bode plot vs. analytical TF (Hypothesis H4).
+%   - B6: Coupled hydro-grid (primary multiphysics case).
+%   - Summary table: RMSE, pass/fail for all cases.
+%   - Reproducibility: how to re-run with Manifest.toml.
+
+Validation of simulation software is essential for establishing scientific credibility
+and enabling comparative studies. We define a formal benchmark registry consisting of
+eight cases (Table~\ref{tab:benchmarks}), each with a unique identifier, reference source,
+simulation model, and acceptance criterion.
+
+\subsection{Benchmark Registry Design}
+
+Each benchmark case is represented by a \texttt{BenchmarkCase} struct containing
+metadata (identifier, reference, tolerance) and a \texttt{builder} function that
+constructs the corresponding \texttt{ODEProblem}. The registry is populated at package
+load time and all cases can be run via \texttt{run\_all\_benchmarks()}.
+
+\subsection{B1: Classical Swing Equation}
+
+% TODO (M9): Present B1 simulation setup, reference values, and RMSE result.
+% Figure~\ref{fig:benchmark_B1}: δ(t) and ω(t) comparison.
+
+\subsection{B4: Water Hammer Propagation (Hypothesis H3)}
+
+% TODO (M9): Present B4 results: MOL vs. Joukowsky formula.
+% Show convergence with N ∈ {10, 20, 50} spatial points.
+% Confirm RMSE ≤ 5% for N ≥ 20 (Hypothesis H3).
+
+\subsection{B5: Governor Frequency Response (Hypothesis H4)}
+
+% TODO (M9): Present B5 Bode plot comparison.
+% Confirm gain error ≤ 3 dB, phase error ≤ 15° over [0.01, 10] rad/s.
+
+\subsection{Benchmark Summary}
+
+% TODO (M9): Insert Table~\ref{tab:benchmark_summary} with RMSE and pass/fail for B1--B8.

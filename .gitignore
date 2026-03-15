@@ -1,0 +1,60 @@
+# Julia package artifacts
+Manifest.toml
+*.jl.*.cov
+*.jl.cov
+*.jl.mem
+
+# Build artifacts
+/docs/build/
+/docs/site/
+
+# Test coverage
+/coverage/
+lcov.info
+
+# Compiled outputs
+*.o
+*.so
+*.dylib
+*.dll
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Results and data (generated)
+/results/figures/*.png
+/results/figures/*.pdf
+/results/figures/*.svg
+/results/tables/*.csv
+/results/logs/*.log
+/results/benchmarks/*.json
+
+# Paper build artifacts
+/paper/*.aux
+/paper/*.bbl
+/paper/*.bcf
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.run.xml
+/paper/*.synctex.gz
+/paper/*.toc
+/paper/*.pdf
+
+# Data directories (keep .gitkeep)
+/data/raw/*
+/data/processed/*
+/data/metadata/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/data/metadata/.gitkeep

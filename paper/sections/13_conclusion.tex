@@ -1,0 +1,44 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+% TODO (M9): Write conclusion section (~400 words).
+% Content should cover:
+%   - Restate the problem (fragmentation, lack of unified multiphysics library in Julia).
+%   - Summarise the contributions (taxonomy, dual-paradigm library, PDE integration,
+%     control-ready design, benchmark registry).
+%   - Key quantitative outcomes (benchmark pass rates, linearization accuracy, etc.).
+%   - Closing statement on the value of the package for the power systems research community.
+
+This paper has presented \textit{PowerSystemMultiphysics.jl}, a Julia package that
+provides the first unified, reusable, control-ready multiphysics component library for
+power system dynamics simulation. The package addresses seven identified gaps in existing
+tools by implementing causal and acausal formulations of ODE, DAE, and PDE power system
+components within a single symbolic framework based on ModelingToolkit.jl~9.
+
+The key contributions are:
+\begin{enumerate}
+  \item A taxonomy of power system component model formulations along four classification
+        dimensions.
+  \item A dual-paradigm component library enabling systematic comparison of causal and
+        acausal modeling approaches for identical physical systems.
+  \item A method-of-lines penstock model that integrates distributed hydraulic dynamics
+        as a first-class component in a system-level ODE simulation.
+  \item An initialization framework providing sequential, power-flow warm-start, and
+        homotopy-based strategies for coupled multiphysics systems.
+  \item A formal benchmark registry (B1--B8) with automated validation and reproducibility
+        guarantees via \texttt{Manifest.toml} pinning.
+  \item An AnalysisPoint-based linearization workflow enabling direct control system
+        design from multiphysics models without manual reformulation.
+\end{enumerate}
+
+Validation against established reference benchmarks confirms that the implemented
+models reproduce published results within stated tolerances. The worked multiphysics
+case study demonstrates that hydraulic water hammer effects can produce qualitatively
+different frequency response predictions compared to lumped-parameter representations,
+highlighting the practical importance of the distributed penstock model.
+
+The package is open-source and designed for extensibility. Future work will extend the
+library to additional standard component models, larger network assemblies, stochastic
+differential equation formulations, and integration with complementary Julia power system
+packages. All code, data, and benchmark results are publicly available to support
+reproducible research in power system dynamics simulation.

@@ -1,0 +1,44 @@
+\section{Multiphysics Case Study: Hydropower Plant on an Infinite Bus}
+\label{sec:casestudy}
+
+% TODO (M9): Write case study section (~1000 words).
+% Content should cover:
+%   - System description: reservoir + headrace + surge tank + penstock + turbine
+%     + governor + generator + infinite bus.
+%   - Parameter values (from typical Norwegian hydropower plant data).
+%   - Simulation scenario: load step ΔPL = 0.1 pu at t = 5s.
+%   - Results: H(t), Q(t), Pm(t), ω(t), Pe(t) trajectories.
+%   - Comparison: lumped T_w model vs. MOL penstock model.
+%   - Discussion: effect of surge tank dynamics on frequency response.
+%   - Figures: 3×2 subplot showing all domain responses.
+
+This case study demonstrates the primary multiphysics capability of
+\textit{PowerSystemMultiphysics.jl} by simulating a complete hydropower plant connected
+to an infinite bus (Benchmark~B6). The system includes: an upstream reservoir with
+constant head $H_{res} = \SI{300}{m}$; a headrace tunnel of length $L_1 = \SI{800}{m}$;
+an open surge tank with cross-sectional area $A_s = \SI{50}{m^2}$; a penstock of
+length $L_2 = \SI{500}{m}$ and wave speed $a = \SI{1200}{m/s}$; a Francis turbine
+with gain $A_t = 1.1$; an IEEEG1 speed governor; and a synchronous generator with
+inertia constant $H = \SI{5}{s}$.
+
+\subsection{Simulation Scenario}
+
+A load step of $\Delta P_L = 0.1$~pu is applied at $t = \SI{5}{s}$. The governor
+responds by opening the turbine gate, increasing the hydraulic flow in the penstock.
+The resulting pressure transient propagates through the penstock and interacts with the
+surge tank, creating oscillatory behaviour in the hydraulic head at the turbine inlet.
+This hydraulic oscillation modulates the mechanical power output, which in turn affects
+the generator rotor angle and grid frequency.
+
+\subsection{Comparison: Lumped vs. Distributed Penstock}
+
+% TODO (M9): Present Figure~\ref{fig:casestudy_comparison} showing:
+%   - Left: lumped T_w model response (Pm, ω, H_turbine)
+%   - Right: MOL penstock model response (same variables)
+%   - Highlight: pressure oscillations visible only in MOL model.
+
+\subsection{Surge Tank Dynamics}
+
+% TODO (M9): Present Figure~\ref{fig:surge_tank} showing surge tank level H_s(t).
+% Show the period of surge tank oscillations: T_surge ≈ 2π√(L*A_s/(g*A_pipe)).
+% Compare to analytical formula (Benchmark B7 validation).

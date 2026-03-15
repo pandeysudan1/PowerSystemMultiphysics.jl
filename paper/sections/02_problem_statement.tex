@@ -1,0 +1,41 @@
+\section{Problem Statement}
+\label{sec:problem}
+
+% TODO (M9): Write full problem statement section (~600 words).
+% Content should cover:
+%   - Mathematical heterogeneity of power system phenomena (ODE/DAE/PDE/hybrid).
+%   - Domain fragmentation (hydraulic, mechanical, electrical tools are separate).
+%   - The specific challenges of hydropower multiphysics (penstock water hammer
+%     interacting with governor response and grid frequency).
+%   - The need for a Julia-native unified framework.
+%   - Reference the gap map (G1--G7) and research questions (RQ1--RQ7).
+
+Power system dynamics encompasses phenomena governed by fundamentally different classes
+of mathematical equations. The electromechanical dynamics of synchronous generators are
+described by ODEs (the swing equation) coupled to algebraic network constraints (forming a
+DAE). The hydraulic transients of a penstock during load rejection are governed by
+hyperbolic PDEs (the water hammer equations). Protection system actions introduce discrete
+events, creating hybrid dynamics. No existing simulation tool treats all these formulations
+in a unified, composable framework accessible to the research community.
+
+% TODO (M9): Expand on the following subsections:
+%   \subsection{Fragmentation of Existing Tools}
+%   \subsection{Mathematical Heterogeneity}
+%   \subsection{The Hydropower Multiphysics Challenge}
+%   \subsection{Research Gaps}
+
+The fragmentation is particularly acute for hydropower systems, where the water starting
+time $T_w = LQ_0/(gH_0A)$ of a penstock fundamentally couples hydraulic and mechanical
+dynamics, yet most grid simulation tools represent this interaction through a single
+transfer function approximation rather than a physically resolved hydraulic model.
+When the penstock length exceeds several hundred meters, or when surge tanks are present,
+the simplified lumped model can produce qualitatively incorrect transient predictions,
+particularly in the first $2T_e = 2L/a$ seconds after a disturbance, where $a$ is the
+wave speed~\autocite{wylie1993fluid,chaudhry2014hydraulic}.
+
+The seven gaps identified in our analysis (Table~\ref{tab:gaps}) motivate the design
+of \textit{PowerSystemMultiphysics.jl}. These gaps are not addressable by incremental
+improvements to any single existing tool; they require a ground-up design that places
+mathematical generality and physical composability at the center.
+
+% TODO (M9): Insert Table~\ref{tab:gaps} with G1--G7 from research/gap_map.md.

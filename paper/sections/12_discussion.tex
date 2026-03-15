@@ -1,0 +1,55 @@
+\section{Discussion}
+\label{sec:discussion}
+
+% TODO (M9): Write discussion section (~600 words).
+% Content should cover:
+%   - What the results confirm about the research hypotheses (H1--H5).
+%   - Limitations of the current implementation.
+%   - Unexpected findings (e.g., MTK structural simplification challenges with large systems).
+%   - Comparison of causal vs. acausal: when does each paradigm excel?
+%   - Computational performance: overhead of symbolic approach vs. hardcoded solvers.
+%   - Future work directions.
+
+The results of this study confirm several of the hypotheses formulated at the outset
+and reveal important nuances in the design of a multiphysics power system modeling
+framework.
+
+\subsection{Hypothesis Outcomes}
+
+\textbf{H1 (Acausal composability).}
+% TODO (M9): Summarise H1 result: equation count comparison.
+
+\textbf{H2 (Initialization convergence).}
+% TODO (M9): Summarise H2 result: sequential vs. monolithic iteration counts.
+
+\textbf{H3 (PDE stability under MOL discretization).}
+% TODO (M9): Summarise H3 result: N=20 MOL within 5% of MOC reference.
+
+\textbf{H4 (Linearization accuracy).}
+% TODO (M9): Summarise H4 result: Bode plot agreement.
+
+\textbf{H5 (Benchmark reproducibility).}
+% TODO (M9): Confirm all benchmarks reproducible via Manifest.toml.
+
+\subsection{Limitations}
+
+The current implementation has several limitations that future work should address:
+\begin{itemize}
+  \item \textbf{Scale}: The symbolic approach of MTK introduces compilation overhead
+        that scales non-linearly with system size. For networks with more than
+        $\sim50$ buses, compilation time may become prohibitive.
+  \item \textbf{Index reduction}: High-index DAEs arising from complex acausal assemblies
+        require reliable Pantelides algorithm convergence, which is not guaranteed for
+        all topologies.
+  \item \textbf{Standard model completeness}: The current library covers a subset of the
+        IEEE standard models; a complete coverage matching PSS/E's library is future work.
+\end{itemize}
+
+\subsection{Future Work}
+
+% TODO (M9): List future work directions:
+%   - Stochastic extensions (SDE formulation for load uncertainty).
+%   - Neural surrogate integration (surrogate_wrappers.jl).
+%   - Larger network assemblies (IEEE 39-bus, 118-bus).
+%   - Gas pipeline multiphysics (analogous to hydraulic, but compressible).
+%   - Integration with PowerSimulationsDynamics.jl (complementary, not competing).

@@ -1,0 +1,59 @@
+\section{Literature Survey}
+\label{sec:survey}
+
+% TODO (M9): Write full literature survey (~1500 words).
+% Content should cover:
+%   - Commercial tools: PSS/E, PowerFactory, PSCAD — capability and limitations.
+%   - Open-source (non-Julia): Dynawo, OpenIPSL, MATPOWER, PSAT.
+%   - Julia ecosystem: PowerSystems.jl, PowerSimulationsDynamics.jl, PowerFlows.jl.
+%   - General-purpose multiphysics: Modelica/OpenModelica, Simulink/Simscape.
+%   - Hydropower-specific: SIMSEN (EPFL), HEC-RAS.
+%   - Gap analysis table (Table~\ref{tab:tool_comparison}).
+%   - Reference: research/tool_survey.md.
+
+Simulation tools for power system dynamics have evolved over decades, yet remain
+predominantly oriented toward phasor-domain ODE/DAE formulations of the electrical
+network with pre-coded component libraries~\autocite{kundur1994power}.
+
+\subsection{Commercial Tools}
+
+PSS/E (Siemens PTI) and PowerFactory (DIgSILENT) are the de-facto industry standards
+for large-scale grid dynamics studies. Both provide extensive libraries of IEEE-standard
+component models and efficient solvers for large networks. However, their component
+models are closed and cannot be modified; support for user-defined components is limited
+to simplified transfer function structures. Neither supports PDE-based distributed
+component models or acausal multiphysics coupling.
+
+\subsection{Open-Source Tools}
+
+Dynawo~\autocite{dynawo} (RTE/EDF) is an open-source, Modelica-based dynamics simulator.
+Its components are defined in Modelica and compiled to C++, enabling transparency and
+reuse. However, Dynawo focuses on phasor-domain ODE/DAE models and does not support PDE
+components or systematic control linearization. OpenIPSL~\autocite{openipsl} provides a
+Modelica library of PSS/E-compatible models, useful for model exchange but not
+Julia-native.
+
+\subsection{Julia Ecosystem}
+
+PowerSimulationsDynamics.jl~\autocite{psid_jl} (NREL/Sienna) is the closest existing
+Julia alternative. It provides a growing library of causal ODE/DAE generator and
+controller models built on SciML, and supports network equations via PowerSystems.jl
+data structures. It does not currently support acausal modeling, PDE components,
+or AnalysisPoint-based control design.
+
+ModelingToolkit.jl~\autocite{ma2021modelingtoolkit} provides the symbolic infrastructure
+for our approach: it supports both causal and acausal (via \texttt{@mtkmodel}) modeling,
+structural simplification, automatic initialization, and linearization. No existing power
+systems package exploits the full range of MTK capabilities.
+
+% TODO (M9): Insert tool comparison Table~\ref{tab:tool_comparison}.
+% Reference: research/tool_survey.md.
+
+\subsection{Hydropower Modeling}
+
+The standard approach to hydropower dynamics in grid simulation uses the IEEE simplified
+nonlinear turbine model~\autocite{ieee_wg_hydro_1992}, which lumps the entire penstock
+into a single water starting time $T_w$ and approximates the wave travel effect through
+the elastic water column model. More detailed representations, including full water hammer
+PDEs, are available in hydraulics-specialist tools (SIMSEN, HEC-RAS) but are not coupled
+to grid simulation environments~\autocite{nicolet2007hydroacoustic,chaudhry2014hydraulic}.

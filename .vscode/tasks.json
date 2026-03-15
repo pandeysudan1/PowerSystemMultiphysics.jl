@@ -1,0 +1,82 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Julia: Run Tests",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "-e", "using Pkg; Pkg.test()"],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Julia: Run Example 01",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "${workspaceFolder}/examples/01_first_order_ode.jl"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Julia: Run All Examples",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "${workspaceFolder}/scripts/run_examples.jl"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Julia: Bootstrap (Instantiate + Precompile)",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "${workspaceFolder}/scripts/bootstrap.jl"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Julia: Build Docs",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "${workspaceFolder}/docs/make.jl"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Julia: Run All Benchmarks",
+            "type": "shell",
+            "command": "julia",
+            "args": ["--project=${workspaceFolder}", "${workspaceFolder}/scripts/benchmark_all.jl"],
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

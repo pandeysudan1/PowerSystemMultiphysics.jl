@@ -1,0 +1,49 @@
+\section{Taxonomy of Power System Component Models}
+\label{sec:taxonomy}
+
+% TODO (M9): Write full taxonomy section (~1000 words).
+% Content should cover:
+%   - Four classification dimensions: mathematical type, physical domain, paradigm, complexity.
+%   - Full classification table (Table~\ref{tab:taxonomy}) from research/taxonomy_models.md.
+%   - Causal vs. acausal paradigm explanation with comparison table.
+%   - Port-Hamiltonian subclass and its relevance.
+%   - How the taxonomy maps to the package's directory structure.
+
+A systematic taxonomy of power system component models is a prerequisite for a
+principled library design. We classify models along four dimensions: (1) the
+\emph{mathematical type} of the governing equations, (2) the \emph{physical domain}
+in which the component primarily operates, (3) the \emph{modeling paradigm}
+(causal or acausal), and (4) the \emph{complexity tier} (simplified, standard, detailed).
+
+\subsection{Mathematical Types}
+
+\textbf{Ordinary Differential Equations (ODEs).}
+The classical swing equation $2H\dot{\omega}/\omega_0 = P_m - P_e - D\omega$ is a
+prototypical second-order ODE governing rotor angle and speed deviation. Governor and
+exciter dynamics are also ODE-representable as networks of first-order transfer functions.
+
+\textbf{Differential-Algebraic Equations (DAEs).}
+The network power balance at each bus introduces algebraic constraints, coupling the
+generator ODEs to form a DAE. The index of this DAE is typically one after applying
+the quasi-steady-state stator assumption, but index-two behaviour can arise with
+certain load models~\autocite{kundur1994power}.
+
+\textbf{Partial Differential Equations (PDEs).}
+Hydraulic water hammer and gas pipeline transients are governed by first-order hyperbolic
+systems $\partial \mathbf{u}/\partial t + \mathbf{A}\partial \mathbf{u}/\partial x =
+\mathbf{s}(\mathbf{u})$, where $\mathbf{u} = [H, Q]^T$ contains head and
+flow~\autocite{wylie1993fluid}. These are reduced to ODE systems through spatial
+discretization (method of lines) or the method of characteristics.
+
+\textbf{Hybrid Systems.}
+Protection relays, circuit breakers, and mode-switching inverter controllers introduce
+discrete state transitions, creating hybrid dynamical systems. These are handled in the
+MTK framework via symbolic discrete event callbacks.
+
+% TODO (M9): Insert classification table (Table~\ref{tab:taxonomy}).
+% TODO (M9): Add subsections on stochastic extensions and surrogate models.
+
+\subsection{Modeling Paradigms}
+
+% TODO (M9): Write causal vs. acausal comparison with Table~\ref{tab:paradigm_comparison}.
+% Reference: research/causal_vs_acausal.md for the comparison table.

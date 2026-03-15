@@ -1,0 +1,29 @@
+{
+    "julia.environmentPath": "${workspaceFolder}",
+    "julia.executablePath": "",
+    "julia.enableTelemetry": false,
+    "julia.lint.run": true,
+    "julia.lint.missingrefs": "all",
+    "julia.lint.call": true,
+    "julia.lint.iter": true,
+    "julia.lint.lazy": true,
+    "julia.lint.modname": true,
+    "julia.lint.typeparam": true,
+    "julia.completionmode": "qualify",
+    "julia.formatOptions": {
+        "indent": 4,
+        "margin": 92,
+        "always_use_return": true,
+        "whitespace_typedefs": false,
+        "whitespace_ops_in_indices": true
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [92],
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "[julia]": {
+        "editor.semanticHighlighting.enabled": true
+    }
+}

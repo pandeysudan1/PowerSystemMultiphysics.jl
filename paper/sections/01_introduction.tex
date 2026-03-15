@@ -1,0 +1,52 @@
+\section{Introduction}
+\label{sec:introduction}
+
+% TODO (M9): Write full introduction (~800 words). Structure:
+%   1. Opening: importance of accurate power system dynamics simulation (energy transition,
+%      increasing penetration of renewables and IBGs, need for multiphysics fidelity).
+%   2. Problem: current tools are domain-specific, closed, or limited in mathematical scope.
+%   3. Related work: brief mention of PSS/E, Dynawo, PowerSimulationsDynamics.jl, OpenIPSL.
+%   4. Gap statement: reference the 7 gaps (G1--G7) in the gap map.
+%   5. Contributions: list the 5 primary novelty claims (N1--N5).
+%   6. Paper organization: one sentence per section.
+
+The reliable operation of modern power systems increasingly depends on the accurate
+simulation of component dynamics across multiple physical domains. As the share of
+inverter-based resources (IBGs) and hydropower grows, the interaction between electrical,
+mechanical, and hydraulic subsystems becomes a critical determinant of system stability
+and control performance~\autocite{kundur1994power,machowski2008power}. However, the
+simulation tools available to researchers and engineers remain fragmented: commercial
+platforms such as PSS/E and PowerFactory provide extensive component libraries but are
+proprietary and restricted to signal-flow ODE/DAE formulations; open-source alternatives
+such as Dynawo~\autocite{dynawo} and OpenIPSL~\autocite{openipsl} improve transparency
+but do not support distributed-parameter (PDE) components or systematic control-oriented
+linearization.
+
+% TODO (M9): Continue with gap enumeration and contributions.
+% Reference: research/gap_map.md for G1--G7.
+% Reference: research/novelty_claims.md for N1--N5.
+
+The Julia scientific computing ecosystem~\autocite{bezanson2017julia}, and in particular
+ModelingToolkit.jl (MTK)~\autocite{ma2021modelingtoolkit} and the SciML
+organization~\autocite{rackauckas2017differentialequations}, now provides a mature
+foundation for symbolic, composable, multi-domain modeling of dynamical systems.
+\textit{PowerSystemMultiphysics.jl} is the first Julia package to exploit this
+infrastructure for a systematic, research-grade power system component library covering
+ODE, DAE, and PDE formulations in both causal and acausal modeling paradigms.
+
+The primary contributions of this paper are:
+\begin{enumerate}
+  \item A systematic taxonomy of mathematical model formulations used in power system
+        component modeling (Section~\ref{sec:taxonomy}).
+  \item A gap analysis of existing simulation tools with respect to multiphysics
+        modeling requirements (Section~\ref{sec:survey}).
+  \item The design and implementation of \textit{PowerSystemMultiphysics.jl}, including
+        both causal (Section~\ref{sec:causal}) and acausal (Section~\ref{sec:acausal})
+        component libraries.
+  \item An initialization framework for coupled hydraulic-mechanical-electrical systems
+        (Section~\ref{sec:initialization}).
+  \item Validation against reference benchmarks and a worked multiphysics case study
+        (Sections~\ref{sec:benchmarks}--\ref{sec:casestudy}).
+  \item A control-ready linearization workflow using MTK AnalysisPoints
+        (Section~\ref{sec:control}).
+\end{enumerate}

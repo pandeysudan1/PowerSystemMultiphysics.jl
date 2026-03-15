@@ -1,0 +1,55 @@
+\section{Causal Model Library}
+\label{sec:causal}
+
+% TODO (M9): Write full causal models section (~1500 words).
+% Content should cover:
+%   - Structure of src/causal/ (ODE, DAE, PDE, hybrid subsections).
+%   - First-order blocks (lag, lead-lag, washout) as building blocks.
+%   - Swing equation implementation with code listing.
+%   - IEEEG1 governor implementation.
+%   - Nonlinear hydro turbine model (At, T_w, D_turb).
+%   - DAE formulation for SMIB with algebraic network equation.
+%   - MOL-discretized water hammer model.
+%   - Hybrid event handling (fault-on/fault-off).
+
+The causal model library in \texttt{src/causal/} provides signal-flow implementations
+of power system components following the ODE/DAE formulations standard in the power
+systems literature. Each model is an MTK \texttt{ODESystem} accepting a continuous input
+signal and producing a continuous output signal.
+
+\subsection{ODE Building Blocks}
+
+Standard first-order transfer function blocks (first-order lag, lead-lag compensator,
+washout filter) serve as the building blocks for all governor and exciter models. A
+first-order lag with time constant $T$ and gain $K$ is implemented as:
+\begin{equation}
+  \dot{x} = \frac{1}{T}(K u - x), \quad y = x,
+\end{equation}
+where $u$ is the input signal and $y$ is the output.
+
+\subsection{Classical Swing Equation}
+
+% TODO (M9): Include code listing for swing_equation_ode().
+% Include the two differential equations and the parameter definitions.
+% Cross-reference to Benchmark B1.
+
+\subsection{Nonlinear Hydro Turbine}
+
+% TODO (M9): Write the IEEE simplified nonlinear turbine model equations.
+% Reference: ieee_wg_hydro_1992, ieee_std_1207_2011.
+
+\subsection{DAE: SMIB with Network Constraint}
+
+% TODO (M9): Write the SMIB DAE formulation with algebraic Pe equation.
+% Explain how structural_simplify reduces the DAE index.
+
+\subsection{PDE: Water Hammer via Method of Lines}
+
+% TODO (M9): Write the MOL discretization of the water hammer PDE.
+% Include spatial discretization equation.
+% Cross-reference to Benchmark B4 and Hypothesis H3.
+
+\subsection{Hybrid Models}
+
+% TODO (M9): Describe fault-on/fault-off event implementation.
+% Reference MTK symbolic discrete callback mechanism.

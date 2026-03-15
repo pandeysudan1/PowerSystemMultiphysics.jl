@@ -1,0 +1,30 @@
+\begin{abstract}
+% TODO (M9): Write final abstract (≤ 250 words, self-contained).
+% This section should: (1) state the problem (fragmentation of power system modeling tools
+% across domains and mathematical abstractions), (2) describe the proposed solution
+% (PowerSystemMultiphysics.jl: a Julia package providing unified causal and acausal
+% multiphysics components built on ModelingToolkit), (3) summarize the key contributions
+% (taxonomy, dual-paradigm implementation, PDE integration, control-ready design,
+% reproducible benchmarks), and (4) state the main validation results (benchmark cases
+% B1--B6 validated against reference data, linearization accuracy within stated tolerances).
+%
+% Placeholder abstract:
+We present \textit{PowerSystemMultiphysics.jl}, a Julia package providing a unified,
+reusable library of multiphysics component models for power system dynamics simulation.
+The package addresses the fragmentation of existing tools by implementing both causal
+(signal-flow) and acausal (port-based, energy-domain) formulations of the same physical
+components---including ordinary differential equation (ODE), differential-algebraic
+equation (DAE), and partial differential equation (PDE) models---within a single
+symbolic framework based on ModelingToolkit.jl (version~9).
+A systematic gap analysis identifies seven deficiencies in current tools, which are
+addressed through: a taxonomy-driven component library, a dual-paradigm design enabling
+controlled comparison of causal and acausal implementations, a method-of-lines integration
+of distributed penstock models as system-level components, an AnalysisPoint-based
+linearization workflow for control design, and a formal benchmark registry with pinned
+reference data for reproducibility.
+Validation against established reference cases---including the classical swing equation,
+IEEE nine-bus system, hydro turbine step response, and water hammer propagation---confirms
+that the implemented models reproduce published results within the stated tolerances.
+A worked multiphysics case study demonstrates the coupled hydraulic-mechanical-electrical
+response of a hydropower plant connected to an infinite bus under a load step perturbation.
+\end{abstract}

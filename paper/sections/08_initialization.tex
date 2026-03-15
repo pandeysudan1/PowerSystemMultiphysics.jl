@@ -1,0 +1,50 @@
+\section{Initialization of Coupled Systems}
+\label{sec:initialization}
+
+% TODO (M9): Write initialization section (~800 words).
+% Content should cover:
+%   - Why initialization is hard for coupled multiphysics systems.
+%   - The three-domain challenge: hydraulic SS + mechanical torque balance + power flow.
+%   - Sequential initialization strategy and its implementation.
+%   - Power flow warm-start approach.
+%   - Homotopy-based initialization (MTK support).
+%   - Experimental comparison (Hypothesis H2): iteration counts for sequential vs. monolithic.
+%   - Limitations and open problems.
+
+Initialization of a coupled hydraulic-mechanical-electrical model requires finding a
+consistent set of initial conditions $(\mathbf{x}_0, \mathbf{z}_0)$ satisfying
+$\mathbf{f}(\mathbf{x}_0, \mathbf{z}_0, \mathbf{u}_0, \mathbf{p}) = \mathbf{0}$ and
+$\mathbf{g}(\mathbf{x}_0, \mathbf{z}_0, \mathbf{u}_0, \mathbf{p}) = \mathbf{0}$ for all
+differential and algebraic equations simultaneously. This is a nonlinear system with
+potentially hundreds of variables, where a poor initial guess leads to solver divergence
+or an inconsistent trajectory.
+
+\subsection{Domain-by-Domain Steady State}
+
+At steady state, each domain imposes its own equilibrium conditions:
+\begin{itemize}
+  \item \textbf{Hydraulic}: $Q = Q_0$ (constant flow), $dH/dx = -fQ_0^2/(2gDA^2)$
+        (friction head loss profile along the penstock).
+  \item \textbf{Mechanical}: $T_m = T_e$, $\omega = \omega_0$, $d\omega/dt = 0$.
+  \item \textbf{Electrical}: Bus voltage and angle satisfying the load flow equations
+        $\mathbf{g}(\mathbf{V},\boldsymbol{\theta}) = \mathbf{0}$.
+\end{itemize}
+
+% TODO (M9): Explain how these are combined in sequential_initialization().
+% Reference src/core/initialization.jl functions.
+
+\subsection{Sequential Initialization Strategy}
+
+% TODO (M9): Describe the three-step sequential algorithm.
+% Include a flowchart (Figure~\ref{fig:init_flowchart}).
+% Present experimental results: iteration counts, time to convergence.
+
+\subsection{Homotopy-Based Initialization}
+
+% TODO (M9): Describe homotopy_initialization() and when it is preferred.
+% Discuss MTK's built-in homotopy support.
+
+\subsection{Validation of Initialization (Hypothesis H2)}
+
+% TODO (M9): Present t=0 transient comparison between init strategies.
+% A properly initialized simulation should show |ω(t)| < 1e-6 pu for t ∈ [0, 0.1].

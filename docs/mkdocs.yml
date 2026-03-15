@@ -1,0 +1,43 @@
+site_name: PowerSystemMultiphysics.jl
+site_description: >
+  A Julia framework for holistic multiphysics simulation of power system components.
+  Unified causal and acausal modeling of ODE, DAE, and PDE formulations.
+site_author: Research Team
+
+repo_url: https://github.com/your-org/PowerSystemMultiphysics.jl
+repo_name: PowerSystemMultiphysics.jl
+
+theme:
+  name: material
+  palette:
+    primary: blue
+    accent: light-blue
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - search.suggest
+
+nav:
+  - Home: index.md
+  - Theory: theory.md
+  - API Reference: api.md
+  - Examples: examples.md
+  - Benchmarks: benchmarks.md
+  - Literature: literature.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

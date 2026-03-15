@@ -1,0 +1,58 @@
+\section{Acausal Model Library}
+\label{sec:acausal}
+
+% TODO (M9): Write full acausal models section (~1500 words).
+% Content should cover:
+%   - Domain connector definitions (HydraulicPort, RotationalPort, ElectricalPin, etc.).
+%   - @mtkmodel component definition pattern with code listing.
+%   - Reservoir, HydraulicPipe, SurgeTank components.
+%   - HydroTurbine: hydraulic + rotational ports, turbine characteristic equations.
+%   - SpeedGovernor: rotational input + signal output.
+%   - ClassicalGenerator: rotational + electrical ports.
+%   - TransmissionLine (pi-model).
+%   - How connect() assembles the system and how structural_simplify handles it.
+%   - SMIB hydro assembly as primary demonstration.
+
+The acausal model library in \texttt{src/acausal/} implements the same physical components
+as the causal library but using MTK's port-based \texttt{@mtkmodel} pattern. In this
+paradigm, components expose \emph{connectors} carrying conjugate variable pairs
+(effort and flow), and the system topology is specified through \texttt{connect()}
+statements rather than explicit signal routing.
+
+\subsection{Domain Connectors}
+
+Four physical domain connectors are defined following the bond-graph effort-flow
+convention (Table~\ref{tab:connectors}):
+
+\begin{itemize}
+  \item \texttt{HydraulicPort}: pressure head $H$ [\si{m}] (effort) and volumetric
+        flow $Q$ [\si{m^3/s}] (flow).
+  \item \texttt{RotationalPort}: angular velocity $\omega$ [\si{rad/s}] (effort) and
+        torque $\tau$ [\si{N.m}] (flow).
+  \item \texttt{ElectricalPin}: voltage $V$ [pu] (effort) and current $I$ [pu] (flow).
+  \item \texttt{ThermalPort}: temperature $T$ [\si{K}] (effort) and heat flow
+        $\dot{Q}$ [\si{W}] (flow).
+\end{itemize}
+
+% TODO (M9): Insert Table~\ref{tab:connectors}.
+
+\subsection{Hydraulic Components}
+
+% TODO (M9): Describe Reservoir, HydraulicPipe, SurgeTank with equations.
+
+\subsection{Electromechanical Components}
+
+% TODO (M9): Describe HydroTurbine, SpeedGovernor, ClassicalGenerator.
+% Include @mtkmodel code listing for one component.
+% Explain how shaft.tau ~ Pm * P_base / shaft.omega couples the domains.
+
+\subsection{SMIB Hydro Assembly}
+
+% TODO (M9): Describe the smib_hydro_system() assembly.
+% Show the connect() statements and the resulting system structure after simplification.
+% Include a schematic diagram (Figure~\ref{fig:smib_schematic}).
+
+\subsection{Comparison with Causal Implementation}
+
+% TODO (M9): Present the equation count comparison between causal and acausal SMIB-hydro.
+% Reference Hypothesis H1. Include Table~\ref{tab:paradigm_comparison}.
