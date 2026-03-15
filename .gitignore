@@ -35,6 +35,8 @@ Thumbs.db
 /results/figures/*.png
 /results/figures/*.pdf
 /results/figures/*.svg
+!/results/figures/readme_smib_afc_*.png
+!/results/figures/tutorial_case_*.png
 /results/tables/*.csv
 /results/logs/*.log
 /results/benchmarks/*.json
